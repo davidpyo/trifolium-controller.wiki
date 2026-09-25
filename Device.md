@@ -1,0 +1,52 @@
+# Device
+
+*Advanced > Device. All Device scope.*
+
+Everything else hardware-level, shared across all 3 profiles.
+
+## Reboot
+
+| Setting | Range | Takes effect | What it does |
+|---|---|---|---|
+| **Reboot** | action | `Live` | Plain restart. |
+| **ESC Passthrough** | action | `Live` | Reboots straight into ESC configurator mode, so you can connect with the AM32 tool of your choice over USB. |
+| **Bootloader** | action | `Live` | Drops into the RP2040's USB mass-storage bootloader for reflashing. There is no way back from the device itself once triggered: unplug or reflash to leave. You rarely need this now — the [Web Console](Web-Console) can flash over USB without it. |
+| **Factory Reset All** | confirm | `Reboot` | Resets *both* the active profile and all device settings. **Your wiring is kept**, so a reset never leaves a blaster only a computer can rescue. |
+
+## Boot actions
+
+Hold a switch while powering on and the blaster does something other than start normally. Which switch does what is yours to set, from the [Web Console](Web-Console)'s Device tab, and any of the switches can be given any action.
+
+| Action | What it does |
+|---|---|
+| **Bootloader** | Comes up ready to be reflashed. On the menu and rev switches by default. |
+| **ESC Passthrough** | Comes up handing the ESC pins to an AM32 configurator. On the trigger by default. Hold the same switch again to leave and carry on booting. |
+| **Idle Hold** | Comes up with the flywheels sitting at idle RPM rather than stopped, so they are already turning when you pull. Stays on until you power off, or turn it off from the root menu's **Idle Mode**. |
+| **None** | Nothing. The default for everything else. |
+
+## Display
+
+| Setting | Range | Takes effect | What it does |
+|---|---|---|---|
+| **Home Screen** | Counter / Fire Mode / Both | `Live` | Counter: Big shot counter. Fire Mode: Mode name on top, with the bottom zone drawn by whichever firing mode is active. Both: Mode on top, with a smaller shot counter in place of that animation. |
+| **Show Current RPM** | on / off | `Live` | Adds a live-RPM grid to the home screen, grouped by Stage (top row is Stage 2, bottom row is Stage 1). |
+| **Show DPS** | on / off | `Live` | Adds a `<real>/<set>` darts-per-second line, where "real" is the actual measured extend-to-extend interval. |
+| **Brightness** | 5 to 255, ±5 | `Live` | Screen contrast, adjusting as you turn it. Some OLED panels show only a subtle difference, which can be the panel rather than a bug. |
+| **Rotate Display** | on / off | `Live` | Flips the screen 180 degrees instantly, including the menu you are currently in, for boards mounted upside-down. |
+
+## General
+
+| Setting | Range | Takes effect | What it does |
+|---|---|---|---|
+| **Blaster Name** | 14 chars | `Live` | Shown on the home screen and the About screen. Uses the on-device text editor. |
+| **LED Warning** | No Warning / Low Batt / Warning Batt | `Live` · `conditional` | What battery condition blinks the status LED, if your board has one. Hidden entirely on boards with no LED wired. |
+| **Safety Switch** | wired / not | `Reboot` · `conditional` | A switch that forces the blaster to SAFE while engaged, whatever firing mode is selected — no rev, no fire. It beats everything, including the ESC dashboard. A blaster with no safety pin wired never shows this. Set the pin in the console's Wiring tab. |
+| **Dual Stage Trigger** | on / off | `Live` · `conditional` | On: the trigger's own two contact stages replace a separate Rev switch, so a light press revs and a full press fires. Hidden when no rev pin is wired at all. Note that Plasma ignores the rev stage entirely. |
+| **Switch Debounce (ms)** | 5 to 50, ±5 | `Live` | Debounce window for Trigger, Rev, all 3 Select switches, and the Menu button. Lower reacts faster to intentional fast double-taps but is more sensitive to switch bounce, and higher is the opposite. |
+| **Menu Hold Time** | 1 to 5s, ±0.5s | `Live` | How long you have to hold Menu for it to count as a hold, meaning open the menu or go back, instead of a short press. |
+| **Volt Avg Window** | 1 to 20 | `Live` | How many battery readings are averaged together. Higher smooths a jittery voltage readout at the cost of reacting more slowly to a real, fast voltage drop. |
+| **RPM Shot Counter** | on / off | `Live` | On: a shot only counts once a sustained RPM dip is detected. Off: a shot counts immediately whenever the solenoid extends, regardless of RPM. |
+| **Good RPM Reads** | 1 to 30 | `Live` · `conditional` | How many consecutive low readings in a row are required before a dip counts as a real shot rather than noise. Hidden while RPM Shot Counter is off. |
+| **RPM Drop Thresh** | 0 to 2000, ±100 | `Live` · `conditional` | How far below target RPM a reading must fall to look like a shot in progress. Hidden while RPM Shot Counter is off. |
+| **Factory Reset Device** | confirm | `Reboot` | Resets only Device Settings back to factory defaults. Your active profile is untouched. |
+| **About** | read-only | `Live` | Blaster name, active profile's name, firmware version, board name. |

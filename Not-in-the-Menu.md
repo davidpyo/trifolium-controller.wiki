@@ -1,0 +1,48 @@
+# Not in the Menu
+
+A handful of settings are deliberately kept off the OLED screen. None of them need a rebuild any more — they are all in the [Web Console](Web-Console), on the tab named below.
+
+The reason a setting is off the menu is almost always the same: changing it from the panel could take away the panel, or the button you were using to change it.
+
+## Wiring
+
+*Console: **Wiring** tab.*
+
+| Setting | What it does |
+|---|---|
+| **Switch and button pins** | Which physical pin each of Trigger, Rev, Menu, Cycle, Idle, Safety and Select 0-2 is wired to. Off the menu because setting the menu button's own pin from the menu could detach the button doing the setting. Which Select pins are defined also decides how many Position rows appear under Set Selector Switch Modes. |
+| **Switch polarity** | Whether each switch rests open or closed. Same risk. |
+| **ESC, I2C, battery and LED pins** | The outputs and buses. The I2C pair has to be legal as a *pair* — two individually fine pins can still sit on blocks that cannot serve them together — so the console checks it before the blaster tries. |
+| **Pusher driver** | Whether the pusher is driven by a FET or by one of the ESC channels, and which pin or channel. How the pusher is wired is a fact about your build rather than about the PCB, so a board preset only proposes it. |
+| **Display Attached** | Whether this build has an OLED at all. A build without one obviously cannot offer a menu row to turn it back on. |
+| **Wiring Configured** | The master switch. Until it is on, the blaster drives no pins at all. |
+
+## Device
+
+*Console: **Device** tab.*
+
+| Setting | What it does |
+|---|---|
+| **Verbose Serial print** | Debug output over serial, including per-shot DPS measurements. Worth turning off again afterwards — it is a lot of output. |
+| **RPM log length** | How many samples a capture takes, one per millisecond, so 2000 is two seconds. The toggle that arms it *is* on the menu, under Motors & PID. |
+| **Splash screen** | A custom 128x64 boot image. The **Splash** tab has an upload button; any picture is converted for you. Takes effect next boot. |
+
+## Still fixed in the firmware
+
+Only ceilings remain, and none of them is a per-blaster choice:
+
+| Limit | Value |
+|---|---|
+| **Fire modes per profile** | 10. The menu refuses New Fire Mode and Duplicate once you reach it. |
+| **RPM log length ceiling** | The longest capture the blaster will take, whatever you ask for. |
+| **Profile slots** | 3. |
+
+`src/CONFIGURATION.h` still holds the factory defaults — the tuning, timings and thresholds a **factory reset** lands on. It carries no wiring at all.
+
+> **A default is not a migration.** Changing a factory default changes what a *fresh or reset* profile lands on. A blaster with settings already saved keeps them, so to pick up a new default you either reset that profile or set the value yourself.
+
+## Reading an RPM capture
+
+A capture is CSV: a `Voltage_mv` column, then `Motor N, TargetRPM N, Throttle N, value N` repeated per enabled motor, one row per control-loop tick.
+
+Paste it into the console's **RPM Log** tab to chart it, or process it yourself.
